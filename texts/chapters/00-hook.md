@@ -25,7 +25,11 @@
 ## Draft
 [[ASSET: video | Proxy delay ON: click → dead air → destination]]
 
-(Write the chapter prose here.)
+You clicked. The UI didn’t change. No spinner, no skeleton, no “loading…”—just a beat of dead air that makes you wonder if the click even registered.
+
+Then, suddenly, the destination appears and everything looks fine… except that *moment* already did the damage. That tiny pause—when the app can’t show *anything* yet—is what I’ll call the **No UI gap**.
+
+In this post, we’ll reproduce that feeling on purpose, keep it visible long enough to study it, and then fix it with a practical pattern that stays responsive even when the network doesn’t. Next up: we’ll sketch the timeline at a high level, compare three modes (Loading, Streaming, Overlay), and then zoom in on the Overlay pattern that closes the gap.
 
 [[ASSET: screenshot | Optional: “3 modes” teaser (Loading / Streaming / Overlay)]]
 

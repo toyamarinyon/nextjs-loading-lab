@@ -34,17 +34,36 @@
 - Expanded `texts/outline.md` so each chapter includes Purpose/Bridge/Repo anchors.
 - Added saved copy-pastable assignment messages for every chapter:
   - `texts/chapters/CHAPTER_MESSAGES.md`
+- Drafted chapter 03 “No UI gap timeline” prose:
+  - `texts/chapters/03-no-ui-gap-timeline.md` (**Draft** section)
+- Drafted chapter 00 hook prose:
+  - `texts/chapters/00-hook.md` (**Draft** section)
+- Drafted chapter 04b “Streaming pattern” prose:
+  - `texts/chapters/04b-demo-streaming.md` (**Draft** section)
+- Drafted chapter 01 “Why a spinner isn’t good enough” prose:
+  - `texts/chapters/01-why-spinner.md` (**Draft** section)
+- Drafted chapter 05 “Experience Proxy” prose:
+  - `texts/chapters/05-experience-proxy.md` (**Draft** section)
+- Drafted chapter 04c “Overlay pattern” prose:
+  - `texts/chapters/04c-demo-overlay.md` (**Draft** section)
+- Drafted chapter 04a “Loading pattern” prose (Proxy OFF vs ON; `loading.tsx` can’t cover the No UI gap):
+  - `texts/chapters/04a-demo-loading.md` (**Draft** section)
+- Drafted chapter 02 “Next.js tools” prose (introduces `loading.tsx` + streaming and the shared boundary that they start only after rendering starts):
+  - `texts/chapters/02-next-tools.md` (**Draft** section)
+- Drafted chapter 08 “Takeaway” prose (closing summary + decision rule):
+  - `texts/chapters/08-takeaway.md` (**Draft** section)
+- Drafted chapter 07 “When to use (and pitfalls)” guardrails prose:
+  - `texts/chapters/07-when-to-use-and-pitfalls.md` (**Draft** section)
+- Bundled chapter drafts into a single unified draft and adjusted asset placeholder rhythm:
+  - `texts/draft.md`
 
 ### Now:
-- Start drafting chapter prose in `texts/chapters/*` (write under each chapter’s **Draft** section).
-- While drafting:
-  - Add a concrete timeline diagram (request → `proxy.ts` → routing/rendering → `loading.tsx`/streaming).
-  - Add a guided “try it” section (enable proxy + set delay, then compare 3 modes).
+- Insert/record the assets referenced in `texts/draft.md` (clips/screenshots/diagrams).
+- Do an editorial pass for repetition and accuracy (paths, claims, and demo steps).
 
 ### Next:
-- Add screenshots/gif placeholders for the three mode comparisons.
-- Add a short “when to use / pitfalls” section tailored to this app’s flow (entrance → detail).
-- Final editorial pass (tighten hook, remove repetition, validate claims).
+- Insert/record the final assets referenced in the unified draft (clips/screenshots/diagrams).
+- Final editorial pass (tighten hook, remove repetition, validate repo-path claims).
 
 ### Open questions (UNCONFIRMED if needed):
 - UNCONFIRMED: Where will the article be published (platform), and any required frontmatter format?
@@ -66,6 +85,7 @@
 - `texts/chapters/07-when-to-use-and-pitfalls.md`
 - `texts/chapters/08-takeaway.md`
 - `texts/chapters/CHAPTER_MESSAGES.md`
+- `texts/draft.md` (unified draft; to be created)
 - Repo references:
   - `proxy.ts`
   - `app/overlay/*`, `app/loading/*`, `app/streaming/*`

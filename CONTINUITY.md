@@ -45,15 +45,31 @@
 - Removed fixed `DETAIL_SERVER_DELAY_MS` so Detail relies on real Wikipedia latency (Proxy remains available for deterministic delay).
 - Added an article-writing continuity ledger at `texts/CONTINUITY.md` and documented the two-ledger convention in `AGENTS.md`.
 - Prepared chapter-by-chapter article scaffolding under `texts/chapters/*` so writers can draft with clear Purpose/Bridge context.
+- Drafted chapter 04c “Overlay pattern” prose:
+  - `texts/chapters/04c-demo-overlay.md` (**Draft** section)
+- Drafted chapter 01 “Why a spinner isn’t good enough” prose:
+  - `texts/chapters/01-why-spinner.md` (**Draft** section)
+- Drafted chapter 05 “Experience Proxy” prose:
+  - `texts/chapters/05-experience-proxy.md` (**Draft** section)
+- Drafted chapter 02 “Next.js tools” prose (introduces `loading.tsx` + streaming and the shared boundary that they start only after rendering starts):
+  - `texts/chapters/02-next-tools.md` (**Draft** section)
+- Drafted chapter 04a “Loading pattern” prose (Proxy OFF vs ON; `loading.tsx` can’t cover the No UI gap):
+  - `texts/chapters/04a-demo-loading.md` (**Draft** section)
+- Drafted chapter 04b “Streaming pattern” prose (Proxy OFF vs ON; streaming improves after start, but can’t cover the No UI gap under `proxy.ts` delay):
+  - `texts/chapters/04b-demo-streaming.md` (**Draft** section)
+- Drafted chapter 08 “Takeaway” prose (closing summary + decision rule):
+  - `texts/chapters/08-takeaway.md` (**Draft** section)
+- Drafted chapter 07 “When to use (and pitfalls)” guardrails prose:
+  - `texts/chapters/07-when-to-use-and-pitfalls.md` (**Draft** section)
+- Created a unified article draft and rebalanced asset placeholders:
+  - `texts/draft.md`
 
 ### Now:
-- Refresh Entrance/Detail UI to be “real app”-like while preserving the demo mechanics (overlay vs loading.tsx vs streaming).
-  - Detail layout should be “user input” section then “Wikipedia” result section (app-like).
-- Make the Detail header subhead show the executed query on the “result” side (e.g. `Your query → <query>`), without a large query card.
+- Insert/record the assets referenced in `texts/draft.md` (clips/screenshots/diagrams).
+- Editorial pass: remove repetition, verify repo-path claims, tighten the hook and takeaways.
 
 ### Next:
-- Polish copy/styling for coherence after UI refresh.
-- (Optional) Add a short section describing “what you should observe” per mode with screenshots/gifs.
+- Publish formatting (UNCONFIRMED: frontmatter/platform requirements) + final proofread.
 
 ### Open questions (UNCONFIRMED if needed):
 - (none)
@@ -76,4 +92,5 @@
   - `texts/CONTINUITY.md`
   - `texts/chapters/*`
   - `texts/chapters/CHAPTER_MESSAGES.md`
+  - `texts/chapters/04-demo-overview.md`
 
