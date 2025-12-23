@@ -1,19 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { DemoMode } from "~/components/mode";
 import { getModeLabel } from "~/components/mode";
 import { useOverlay } from "~/components/overlay";
-import { TaskShell, type TaskViewModel } from "~/components/task-ui";
-
-const DEFAULT_TASK: TaskViewModel = {
-  title: "Wikipedia Summary",
-  description:
-    "Search a topic and open its summary page.",
-  runId: "run_demo_123",
-};
+import { TaskShell } from "~/components/task-ui";
 
 const EXAMPLE_KEYWORDS: Record<"en" | "ja", string[]> = {
   en: ["Toyama", "Next.js", "Sushi", "Mount Fuji", "React"],

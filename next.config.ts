@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     typedEnv: true,
   },
   reactCompiler: true,
+  images: {
+    remotePatterns: [new URL("https://upload.wikimedia.org/**")],
+  },
 };
 
 export default nextConfig;
