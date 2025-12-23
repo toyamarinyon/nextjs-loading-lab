@@ -7,7 +7,11 @@ import {
 
 export default function Loading() {
   return (
-    <TaskShell modeLabel={getModeLabel("loading")} stageLabel="Detail">
+    <TaskShell
+      modeLabel={getModeLabel("loading")}
+      stageLabel="Detail"
+      subhead="Your query → result"
+    >
       <div className="space-y-4">
         <div className="rounded-xl border border-white/10 bg-black/20 p-4">
           <p className="text-sm text-white/70">

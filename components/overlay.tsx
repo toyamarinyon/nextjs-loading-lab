@@ -70,7 +70,11 @@ export function OverlayRoot() {
 
   return (
     <div className="absolute inset-0 z-50 bg-[#070b12]">
-      <TaskShell modeLabel={getModeLabel("overlay")} stageLabel="Detail">
+      <TaskShell
+        modeLabel={getModeLabel("overlay")}
+        stageLabel="Detail"
+        subhead="Your query → result"
+      >
         <div className="space-y-4">
           <TaskHeader task={state.task} />
 

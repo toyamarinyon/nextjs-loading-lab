@@ -3,7 +3,6 @@ import type { DemoMode } from "~/components/mode";
 import { getModeLabel } from "~/components/mode";
 import {
   BackLink,
-  TaskHeader,
   TaskSection,
   TaskSectionSkeleton,
   TaskSections,
@@ -15,8 +14,8 @@ import { sleep } from "~/lib/sleep";
 export const DETAIL_SERVER_DELAY_MS = 1400;
 
 export const DEFAULT_TASK: TaskViewModel = {
-  title: "Generate weekly report",
-  description: "This is the exact same detail UI across modes.",
+  title: "Wikipedia Summary",
+  description: "Loading the result page…",
   runId: "run_demo_123",
 };
 
@@ -73,13 +72,11 @@ async function fetchWikipediaSummary({
 
 function WikipediaCardSkeleton({ lang }: { lang: WikiLang }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-black/20 p-4">
-      <p className="text-sm text-white/70">Wikipedia summary ({lang})</p>
-      <div className="mt-3 space-y-2">
-        <div className="h-4 w-3/5 rounded bg-white/5 shimmer" />
-        <div className="h-4 w-4/5 rounded bg-white/5 shimmer" />
-        <div className="h-4 w-2/3 rounded bg-white/5 shimmer" />
-      </div>
+    <div className="space-y-2">
+      <p className="text-xs text-white/50">Fetching from Wikipedia ({lang})…</p>
+      <div className="h-4 w-3/5 rounded bg-white/5 shimmer" />
+      <div className="h-4 w-4/5 rounded bg-white/5 shimmer" />
+      <div className="h-4 w-2/3 rounded bg-white/5 shimmer" />
     </div>
   );
 }
@@ -94,22 +91,23 @@ async function WikipediaCard({
   const result = await fetchWikipediaSummary({ query, lang });
 
   return (
-    <div className="rounded-xl border border-white/10 bg-black/20 p-4">
-      <p className="text-sm text-white/70">Wikipedia summary ({lang})</p>
-
+    <div className="space-y-3">
       {!result.ok ? (
-        <p className="mt-3 text-sm text-white/60">
-          {result.status}: {result.message}
-        </p>
+        <div className="space-y-1">
+          <p className="text-sm font-semibold text-white">Couldn’t load</p>
+          <p className="text-sm text-white/60">
+            {result.status}: {result.message}
+          </p>
+        </div>
       ) : (
-        <div className="mt-3 space-y-2">
+        <div className="space-y-3">
           <div className="flex items-start gap-3">
             {result.data.thumbnail?.source ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={result.data.thumbnail.source}
                 alt=""
-                className="h-12 w-12 rounded object-cover"
+                className="h-10 w-10 rounded object-cover"
               />
             ) : null}
 
@@ -125,7 +123,7 @@ async function WikipediaCard({
             </div>
           </div>
 
-          <p className="text-sm text-white/70">
+          <p className="text-sm leading-relaxed text-white/70">
             {result.data.extract ?? "(no extract)"}
           </p>
 
@@ -156,7 +154,12 @@ export async function DetailView({
 }) {
   const modeLabel = getModeLabel(mode);
   const query = (inputText ?? "").trim();
+  const subheadQuery =
+    query.length > 60 ? `${query.slice(0, 57)}…` : query || "result";
   const lang = normalizeWikiLang(wikiLang);
+  const entranceHref = `/${mode}?text=${encodeURIComponent(
+    inputText ?? "",
+  )}&lang=${encodeURIComponent(lang)}`;
 
   // For overlay & loading, the whole page is delayed the same way.
   if (mode !== "streaming") {
@@ -164,34 +167,44 @@ export async function DetailView({
   }
 
   return (
-    <TaskShell modeLabel={modeLabel} stageLabel="Detail">
+    <TaskShell
+      modeLabel={modeLabel}
+      stageLabel="Detail"
+      subhead={`Your query → ${subheadQuery}`}
+    >
       <div className="space-y-4">
         <div className="rounded-xl border border-white/10 bg-black/20 p-4">
-          <p className="text-sm text-white/70">Text from Entrance:</p>
-          <textarea
-            className="mt-3 w-full rounded-lg border border-white/10 bg-black/30 p-3 text-sm text-white"
-            rows={4}
-            readOnly
-            defaultValue={inputText ?? ""}
-            placeholder="(no text provided)"
-          />
-        </div>
-
-        {query ? (
-          mode === "streaming" ? (
-            <Suspense fallback={<WikipediaCardSkeleton lang={lang} />}>
-              <WikipediaCard query={query} lang={lang} />
-            </Suspense>
-          ) : (
-            <WikipediaCard query={query} lang={lang} />
-          )
-        ) : (
-          <div className="rounded-xl border border-white/10 bg-black/20 p-4">
-            <p className="text-sm text-white/70">
-              Tip: type a keyword on Entrance to fetch a Wikipedia summary here.
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-white">Wikipedia</p>
+            <div className="flex items-center gap-3 text-xs text-white/50">
+              <span>
+                lang:{" "}
+                <span className="font-semibold text-white/70">{lang}</span>
+              </span>
+              <a
+                className="shrink-0 underline decoration-white/20 underline-offset-4 hover:text-white/70"
+                href={entranceHref}
+              >
+                edit →
+              </a>
+            </div>
           </div>
-        )}
+          <div className="mt-3">
+            {query ? (
+              mode === "streaming" ? (
+                <Suspense fallback={<WikipediaCardSkeleton lang={lang} />}>
+                  <WikipediaCard query={query} lang={lang} />
+                </Suspense>
+              ) : (
+                <WikipediaCard query={query} lang={lang} />
+              )
+            ) : (
+              <p className="text-sm text-white/60">
+                Enter a keyword on Entrance to see a summary here.
+              </p>
+            )}
+          </div>
+        </div>
 
         <div className="rounded-xl border border-white/10 bg-black/20 p-4">
           <p className="text-sm text-white/70">

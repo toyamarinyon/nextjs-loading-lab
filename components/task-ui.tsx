@@ -9,10 +9,12 @@ export type TaskViewModel = {
 export function TaskShell({
 	modeLabel,
 	stageLabel,
+	subhead,
 	children,
 }: {
 	modeLabel: string;
 	stageLabel: "Entrance" | "Detail";
+	subhead?: string;
 	children: React.ReactNode;
 }) {
 	return (
@@ -21,8 +23,11 @@ export function TaskShell({
 				<div>
 					<p className="text-xs text-white/60">{stageLabel}</p>
 					<p className="mt-1 text-sm font-semibold text-white">
-						Same UI, different navigation behavior
+						Wikipedia Summary Viewer
 					</p>
+					{subhead ? (
+						<p className="mt-1 text-xs text-white/60">{subhead}</p>
+					) : null}
 				</div>
 				<span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/70">
 					{modeLabel}

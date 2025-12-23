@@ -3,8 +3,9 @@
   - Overlay (instant client UI) vs route `loading.tsx` vs React Suspense streaming.
 - Success criteria:
   - Same Entrance/Detail UI across 3 modes; only rendering/navigation strategy differs.
-  - Entrance is a textarea + button; navigating to detail carries the entered text.
-  - Detail shows the entered text inside a textarea (read-only is fine unless specified).
+  - Entrance/Detail feels like a real “Wikipedia summary” app (user-friendly copy, form UX, and navigation), while keeping the lab’s behavior comparisons intact.
+  - Entrance navigates to detail carrying the entered keyword and language (query params).
+  - Detail renders a Wikipedia summary for the keyword (with sensible empty/error states).
   - Detail uses the entered text as a keyword to fetch and display a Wikipedia summary (English by default; optional language toggle via query param).
   - Runtime-configurable proxy delay toggle (via cookies) so users can feel the difference immediately.
   - Proxy delay applies to the lab detail routes (not all routes).
@@ -40,9 +41,12 @@
 - Entrance includes a small language selector (en/ja) and passes it via query params.
 
 ### Now:
-- (none)
+- Refresh Entrance/Detail UI to be “real app”-like while preserving the demo mechanics (overlay vs loading.tsx vs streaming).
+  - Detail layout should be “user input” section then “Wikipedia” result section (app-like).
+- Make the Detail header subhead show the executed query on the “result” side (e.g. `Your query → <query>`), without a large query card.
 
 ### Next:
+- Polish copy/styling for coherence after UI refresh.
 - (Optional) Add a short section describing “what you should observe” per mode with screenshots/gifs.
 
 ### Open questions (UNCONFIRMED if needed):
