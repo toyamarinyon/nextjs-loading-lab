@@ -1,3 +1,27 @@
+/**
+ * Next.js Proxy file convention (formerly `middleware`)
+ *
+ * @doc-version 16.1.1
+ * @last-updated 2025-11-04
+ *
+ * Note:
+ * - The `middleware.{js,ts}` file convention is deprecated in Next.js v16+ and has been renamed to
+ *   `proxy.{js,ts}`.
+ * - Place this file in the project root (or inside `src/`), at the same level as `app/` or `pages/`.
+ * - The file must export a single Proxy function: either `export function proxy(...)` or a default export.
+ * - Optionally export `export const config = { matcher: ... }` to scope where Proxy runs.
+ *
+ * Good to know:
+ * - Proxy runs before routes are rendered; avoid relying on shared modules/globals.
+ * - Pass information to the app via headers/cookies/rewrites/redirects/URL.
+ *
+ * Migration:
+ * - `npx @next/codemod@canary middleware-to-proxy .`
+ *
+ * This repo:
+ * - Uses Proxy to simulate "request delayed before render" and compare loading UX patterns.
+ * - Delay is applied for the lab detail routes (scoped by `config.matcher` below).
+ */
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { PROXY_DELAY_COOKIE, PROXY_ENABLED_COOKIE } from "./lib/config";
@@ -14,11 +38,6 @@ async function sleep(ms: number) {
 }
 
 export async function proxy(request: NextRequest) {
-	// Keep the config panel responsive, even when proxy delay is high.
-	if (request.nextUrl.pathname.startsWith("/api/config")) {
-		return NextResponse.next();
-	}
-
 	const enabledCookie = request.cookies.get(PROXY_ENABLED_COOKIE)?.value;
 	const isEnabled = enabledCookie === "1";
 	if (!isEnabled) {
@@ -39,5 +58,10 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-	matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+	// Scope Proxy execution to only the detail pages in this lab.
+	matcher: [
+		"/overlay/detail/:path*",
+		"/loading/detail/:path*",
+		"/streaming/detail/:path*",
+	],
 };

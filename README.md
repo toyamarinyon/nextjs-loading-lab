@@ -36,7 +36,7 @@ Key observations:
 
 ## How it works (high level)
 
-- The root `proxy.ts` runs **before routes are rendered**, and adds an artificial delay based on cookies.
+- The root `proxy.ts` runs **before routes are rendered**, and adds an artificial delay (based on cookies) **for the lab detail routes**.
   - Cookies: `proxy_enabled`, `proxy_delay_ms`
   - Cookies are updated via `GET/POST /api/config` (this endpoint is excluded from Proxy delay so you can always recover)
 - All 3 modes reuse the same UI components so **the UI stays identical while the strategy changes**.

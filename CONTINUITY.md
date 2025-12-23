@@ -4,10 +4,11 @@
 - Success criteria:
   - Same Entrance/Detail UI across 3 modes; only rendering/navigation strategy differs.
   - Runtime-configurable proxy delay toggle (via cookies) so users can feel the difference immediately.
+  - Proxy delay applies to the lab detail routes (not all routes).
 
 ### Constraints/Assumptions:
 - Repo is a standalone Next.js app (Next 16, React 19) with Tailwind; no external internal UI packages.
-- Proxy delay must not block the config endpoint itself so the UI can always recover.
+- Proxy delay must not block the config endpoint itself so the UI can always recover (enforced by scoping `proxy.ts` via `config.matcher`).
 - Repository text (docs/UI copy) should be written in English.
 
 ### Key decisions:
@@ -19,6 +20,8 @@
   - `components/EntranceView`
   - `components/DetailView`
 - Overlay renders inside `<main className="relative">` so it doesn’t cover header/sidebar.
+- Use `proxy.ts` `config.matcher` to scope Proxy execution to only the lab detail routes:
+  - `/overlay/detail/*`, `/loading/detail/*`, `/streaming/detail/*`
 
 ### State:
 - Repository: `/Users/satoshi/repo/toyamarinyon/nextjs-loading-lab`
@@ -28,9 +31,11 @@
 - Confirmed `~/*` path alias is configured in `tsconfig.json`.
 - Align with Next.js 16+ file convention: use root `proxy.ts` (deprecated: `middleware.ts`).
 - Replaced template `README.md` with repo-specific explanation and how-to.
+- Updated `proxy.ts` so delay applies to lab detail routes only (scoped via `config.matcher`).
+- Added inline documentation to `proxy.ts` explaining the Next.js v16+ `proxy.ts` convention (formerly `middleware.ts`), exports, matcher, and migration command.
 
 ### Now:
-- Ensure README explains the intent + how to reproduce the behavior locally.
+- Ensure `proxy.ts` is self-documenting about the new file convention.
 
 ### Next:
 - (Optional) Add a short section describing “what you should observe” per mode with screenshots/gifs.
