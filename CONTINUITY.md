@@ -43,6 +43,7 @@
 - Removed demo-only Detail "Section A / Section B" cards (and their skeletons) to keep Detail focused on the Wikipedia result.
 - Removed the Overlay-only "Task Wikipedia Summary" card; overlay now shows only the immediate Detail shell + Wikipedia skeleton.
 - Removed fixed `DETAIL_SERVER_DELAY_MS` so Detail relies on real Wikipedia latency (Proxy remains available for deterministic delay).
+- Added an article-writing continuity ledger at `texts/CONTINUITY.md` and documented the two-ledger convention in `AGENTS.md`.
 
 ### Now:
 - Refresh Entrance/Detail UI to be “real app”-like while preserving the demo mechanics (overlay vs loading.tsx vs streaming).
@@ -69,4 +70,7 @@
   - `components/detail-view.tsx`
   - `components/overlay.tsx`
   - `components/settings-panel.tsx`
+- Article writing:
+  - `texts/outline.md`
+  - `texts/CONTINUITY.md`
 
