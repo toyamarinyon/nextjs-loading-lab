@@ -8,6 +8,7 @@
 ### Constraints/Assumptions:
 - Repo is a standalone Next.js app (Next 16, React 19) with Tailwind; no external internal UI packages.
 - Proxy delay must not block the config endpoint itself so the UI can always recover.
+- Repository text (docs/UI copy) should be written in English.
 
 ### Key decisions:
 - Implement request delay as middleware-like `proxy.ts`, controlled by cookies:
@@ -24,15 +25,18 @@
 
 ### Done:
 - Confirmed repo structure and intent (3 demo modes + proxy delay config).
+- Confirmed `~/*` path alias is configured in `tsconfig.json`.
+- Align with Next.js 16+ file convention: use root `proxy.ts` (deprecated: `middleware.ts`).
+- Replaced template `README.md` with repo-specific explanation and how-to.
 
 ### Now:
-- Answer “what this repo is trying to do” with pointers to the main routes/components.
+- Ensure README explains the intent + how to reproduce the behavior locally.
 
 ### Next:
-- (Optional) Replace default `README.md` with a repo-specific explanation and steps to reproduce.
+- (Optional) Add a short section describing “what you should observe” per mode with screenshots/gifs.
 
 ### Open questions (UNCONFIRMED if needed):
-- UNCONFIRMED: Whether this repo expects the `~/` TS path alias everywhere (seems used; verify in `tsconfig.json` if needed).
+- (none)
 
 ### Working set (files/ids/commands):
 - Routes:
