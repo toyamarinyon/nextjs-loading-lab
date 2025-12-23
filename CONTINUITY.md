@@ -3,6 +3,8 @@
   - Overlay (instant client UI) vs route `loading.tsx` vs React Suspense streaming.
 - Success criteria:
   - Same Entrance/Detail UI across 3 modes; only rendering/navigation strategy differs.
+  - Entrance is a textarea + button; navigating to detail carries the entered text.
+  - Detail shows the entered text inside a textarea (read-only is fine unless specified).
   - Runtime-configurable proxy delay toggle (via cookies) so users can feel the difference immediately.
   - Proxy delay applies to the lab detail routes (not all routes).
 
@@ -35,7 +37,7 @@
 - Added inline documentation to `proxy.ts` explaining the Next.js v16+ `proxy.ts` convention (formerly `middleware.ts`), exports, matcher, and migration command.
 
 ### Now:
-- Ensure `proxy.ts` is self-documenting about the new file convention.
+- Fix Next.js 16 sync dynamic API behavior: unwrap `searchParams` Promise in detail routes before reading `text`.
 
 ### Next:
 - (Optional) Add a short section describing “what you should observe” per mode with screenshots/gifs.

@@ -20,7 +20,10 @@ export const DEFAULT_TASK: TaskViewModel = {
   runId: "run_demo_123",
 };
 
-export async function DetailView({ mode }: { mode: DemoMode }) {
+export async function DetailView({
+  mode,
+  inputText,
+}: { mode: DemoMode; inputText?: string }) {
   const modeLabel = getModeLabel(mode);
 
   // For overlay & loading, the whole page is delayed the same way.
@@ -32,6 +35,17 @@ export async function DetailView({ mode }: { mode: DemoMode }) {
     <TaskShell modeLabel={modeLabel} stageLabel="Detail">
       <div className="space-y-4">
         <TaskHeader task={DEFAULT_TASK} />
+
+        <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+          <p className="text-sm text-white/70">Text from Entrance:</p>
+          <textarea
+            className="mt-3 w-full rounded-lg border border-white/10 bg-black/30 p-3 text-sm text-white"
+            rows={4}
+            readOnly
+            defaultValue={inputText ?? ""}
+            placeholder="(no text provided)"
+          />
+        </div>
 
         <div className="rounded-xl border border-white/10 bg-black/20 p-4">
           <p className="text-sm text-white/70">
