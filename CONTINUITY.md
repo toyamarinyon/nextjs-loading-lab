@@ -5,6 +5,7 @@
   - Same Entrance/Detail UI across 3 modes; only rendering/navigation strategy differs.
   - Entrance is a textarea + button; navigating to detail carries the entered text.
   - Detail shows the entered text inside a textarea (read-only is fine unless specified).
+  - Detail uses the entered text as a keyword to fetch and display a Wikipedia summary (English by default; optional language toggle via query param).
   - Runtime-configurable proxy delay toggle (via cookies) so users can feel the difference immediately.
   - Proxy delay applies to the lab detail routes (not all routes).
 
@@ -35,9 +36,11 @@
 - Replaced template `README.md` with repo-specific explanation and how-to.
 - Updated `proxy.ts` so delay applies to lab detail routes only (scoped via `config.matcher`).
 - Added inline documentation to `proxy.ts` explaining the Next.js v16+ `proxy.ts` convention (formerly `middleware.ts`), exports, matcher, and migration command.
+- Detail uses Entrance keyword to fetch and display a Wikipedia summary (English by default, optional `lang=ja`).
+- Entrance includes a small language selector (en/ja) and passes it via query params.
 
 ### Now:
-- Fix Next.js 16 sync dynamic API behavior: unwrap `searchParams` Promise in detail routes before reading `text`.
+- (none)
 
 ### Next:
 - (Optional) Add a short section describing “what you should observe” per mode with screenshots/gifs.

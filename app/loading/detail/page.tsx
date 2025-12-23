@@ -8,5 +8,7 @@ export default async function Page({
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const textRaw = resolvedSearchParams?.text;
   const text = Array.isArray(textRaw) ? textRaw[0] : textRaw;
-  return <DetailView mode="loading" inputText={text} />;
+  const langRaw = resolvedSearchParams?.lang;
+  const lang = Array.isArray(langRaw) ? langRaw[0] : langRaw;
+  return <DetailView mode="loading" inputText={text} wikiLang={lang} />;
 }
