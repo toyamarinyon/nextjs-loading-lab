@@ -1,11 +1,8 @@
+import Image from "next/image";
 import { Suspense } from "react";
 import type { DemoMode } from "~/components/mode";
 import { getModeLabel } from "~/components/mode";
-import {
-  BackLink,
-  TaskShell,
-  type TaskViewModel,
-} from "~/components/task-ui";
+import { BackLink, TaskShell, type TaskViewModel } from "~/components/task-ui";
 
 export const DEFAULT_TASK: TaskViewModel = {
   title: "Wikipedia Summary",
@@ -97,8 +94,7 @@ async function WikipediaCard({
         <div className="space-y-3">
           <div className="flex items-start gap-3">
             {result.data.thumbnail?.source ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={result.data.thumbnail.source}
                 alt=""
                 className="h-10 w-10 rounded object-cover"
