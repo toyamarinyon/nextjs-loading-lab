@@ -53,21 +53,6 @@ export function TaskHeader({ task }: { task: TaskViewModel }) {
 	);
 }
 
-export function TaskSections({
-	showSectionA,
-	showSectionB,
-}: {
-	showSectionA: React.ReactNode;
-	showSectionB: React.ReactNode;
-}) {
-	return (
-		<div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-			{showSectionA}
-			{showSectionB}
-		</div>
-	);
-}
-
 export function TaskSection({
 	title,
 	body,

@@ -8,14 +8,10 @@ import {
   useMemo,
   useState,
 } from "react";
-import { DETAIL_SERVER_DELAY_MS } from "~/components/detail-view";
 import { getModeLabel } from "~/components/mode";
 import {
-  TaskHeader,
   TaskSectionSkeleton,
-  TaskSections,
   TaskShell,
-  type TaskViewModel,
 } from "~/components/task-ui";
 
 type OverlayState =
@@ -24,12 +20,12 @@ type OverlayState =
     }
   | {
       isVisible: true;
-      task: TaskViewModel;
+      query: string;
     };
 
 type OverlayContextValue = {
   state: OverlayState;
-  show: (payload: { task: TaskViewModel }) => void;
+  show: (query: string) => void;
   hide: () => void;
 };
 
@@ -38,10 +34,10 @@ const OverlayContext = createContext<OverlayContextValue | null>(null);
 export function OverlayProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<OverlayState>({ isVisible: false });
 
-  const show = useCallback((payload: { task: TaskViewModel }) => {
+  const show = useCallback((query: string) => {
     setState({
       isVisible: true,
-      task: payload.task,
+      query,
     });
   }, []);
 
@@ -68,30 +64,29 @@ export function OverlayRoot() {
   const { state } = useOverlay();
   if (!state.isVisible) return null;
 
+  const query = state.query.trim();
+  const subheadQuery =
+    query.length > 60 ? `${query.slice(0, 57)}…` : query || "result";
+
   return (
     <div className="absolute inset-0 z-50 bg-[#070b12]">
       <TaskShell
         modeLabel={getModeLabel("overlay")}
         stageLabel="Detail"
-        subhead="Your query → result"
+        subhead={`Your query → ${subheadQuery}`}
       >
         <div className="space-y-4">
-          <TaskHeader task={state.task} />
-
           <div className="rounded-xl border border-white/10 bg-black/20 p-4">
             <p className="text-sm text-white/70">
-              Detail content is server-delayed by{" "}
-              <span className="font-semibold text-white">
-                {DETAIL_SERVER_DELAY_MS}ms
-              </span>
-              . Only the rendering strategy differs by mode.
+              Fetching Wikipedia live (no artificial delay). This overlay appears
+              immediately on click to provide feedback even if navigation is slow.
+              For a deterministic demo, enable{" "}
+              <span className="font-semibold text-white">Proxy</span> and add a
+              request delay in the left panel.
             </p>
           </div>
 
-          <TaskSections
-            showSectionA={<TaskSectionSkeleton title="Section A" />}
-            showSectionB={<TaskSectionSkeleton title="Section B" />}
-          />
+          <TaskSectionSkeleton title="Wikipedia" />
         </div>
       </TaskShell>
     </div>

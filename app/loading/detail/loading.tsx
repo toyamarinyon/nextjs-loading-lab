@@ -1,7 +1,6 @@
 import { getModeLabel } from "~/components/mode";
 import {
   TaskSectionSkeleton,
-  TaskSections,
   TaskShell,
 } from "~/components/task-ui";
 
@@ -19,10 +18,7 @@ export default function Loading() {
             the request before Next.js can render <code>loading.tsx</code>.
           </p>
         </div>
-        <TaskSections
-          showSectionA={<TaskSectionSkeleton title="Section A" />}
-          showSectionB={<TaskSectionSkeleton title="Section B" />}
-        />
+        <TaskSectionSkeleton title="Wikipedia" />
       </div>
     </TaskShell>
   );

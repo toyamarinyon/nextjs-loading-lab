@@ -20,6 +20,7 @@
   - `proxy_enabled` = "1"/"0"
   - `proxy_delay_ms` = integer clamped to 0–30000
 - Update cookies via `POST /api/config`; read via `GET /api/config`.
+- Prefer real-world variability by default: Detail fetches Wikipedia live (no fixed in-app delay). Use Proxy delay only when a deterministic demo is needed.
 - Keep UI identical across modes by composing shared view components:
   - `components/EntranceView`
   - `components/DetailView`
@@ -39,6 +40,9 @@
 - Added inline documentation to `proxy.ts` explaining the Next.js v16+ `proxy.ts` convention (formerly `middleware.ts`), exports, matcher, and migration command.
 - Detail uses Entrance keyword to fetch and display a Wikipedia summary (English by default, optional `lang=ja`).
 - Entrance includes a small language selector (en/ja) and passes it via query params.
+- Removed demo-only Detail "Section A / Section B" cards (and their skeletons) to keep Detail focused on the Wikipedia result.
+- Removed the Overlay-only "Task Wikipedia Summary" card; overlay now shows only the immediate Detail shell + Wikipedia skeleton.
+- Removed fixed `DETAIL_SERVER_DELAY_MS` so Detail relies on real Wikipedia latency (Proxy remains available for deterministic delay).
 
 ### Now:
 - Refresh Entrance/Detail UI to be “real app”-like while preserving the demo mechanics (overlay vs loading.tsx vs streaming).

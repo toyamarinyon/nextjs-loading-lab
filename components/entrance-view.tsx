@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { DEFAULT_TASK as DEFAULT_DETAIL_TASK } from "~/components/detail-view";
 import type { DemoMode } from "~/components/mode";
 import { getModeLabel } from "~/components/mode";
 import { useOverlay } from "~/components/overlay";
@@ -77,7 +76,7 @@ export function EntranceView({ mode }: { mode: DemoMode }) {
               setIsTouched(true);
               if (!canSubmit) return;
               if (mode === "overlay") {
-                show({ task: DEFAULT_DETAIL_TASK });
+                show(text);
               }
               router.push(detailHref);
             }}

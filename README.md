@@ -34,6 +34,11 @@ Key observations:
 - **Overlay** can show feedback immediately without waiting for navigation to complete.
 - **`loading.tsx` / streaming** can be blocked if Proxy is slow **before Next.js starts rendering**, so loading UI may not appear at all.
 
+Tip:
+
+- Without Proxy enabled, Detail fetches Wikipedia live. That means latency will naturally vary (network, cache, etc.)—closer to real-world app behavior.
+- Enable Proxy only when you want a deterministic, reproducible “slow server before render” demo.
+
 ## How it works (high level)
 
 - The root `proxy.ts` runs **before routes are rendered**, and adds an artificial delay (based on cookies) **for the lab detail routes**.
