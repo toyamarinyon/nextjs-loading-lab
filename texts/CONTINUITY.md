@@ -23,14 +23,19 @@
 ### State:
 - Repository: `/Users/satoshi/repo/toyamarinyon/nextjs-loading-lab`
 - Article outline: `texts/outline.md`
+- Chapter drafts: `texts/chapters/*`
 
 ### Done:
-- (none)
+- Added per-chapter writing scaffolding with explicit Purpose/Bridge/Repo anchors:
+  - `texts/chapters/README.md`
+  - `texts/chapters/*`
+- Expanded `texts/outline.md` so each chapter includes Purpose/Bridge/Repo anchors.
 
 ### Now:
-- Convert `texts/outline.md` into a full draft with:
-  - a concrete timeline diagram (request → `proxy.ts` → routing/rendering → `loading.tsx`/streaming)
-  - a guided “try it” section (enable proxy + set delay, then compare 3 modes)
+- Start drafting chapter prose in `texts/chapters/*` (write under each chapter’s **Draft** section).
+- While drafting:
+  - Add a concrete timeline diagram (request → `proxy.ts` → routing/rendering → `loading.tsx`/streaming).
+  - Add a guided “try it” section (enable proxy + set delay, then compare 3 modes).
 
 ### Next:
 - Add screenshots/gif placeholders for the three mode comparisons.
@@ -43,6 +48,19 @@
 ### Working set (files/ids/commands):
 - `texts/outline.md`
 - `texts/CONTINUITY.md`
+- `texts/chapters/README.md`
+- `texts/chapters/00-hook.md`
+- `texts/chapters/01-why-spinner.md`
+- `texts/chapters/02-next-tools.md`
+- `texts/chapters/03-no-ui-gap-timeline.md`
+- `texts/chapters/04-demo-overview.md`
+- `texts/chapters/04a-demo-loading.md`
+- `texts/chapters/04b-demo-streaming.md`
+- `texts/chapters/04c-demo-overlay.md`
+- `texts/chapters/05-experience-proxy.md`
+- `texts/chapters/06-overlay-placement-and-control.md`
+- `texts/chapters/07-when-to-use-and-pitfalls.md`
+- `texts/chapters/08-takeaway.md`
 - Repo references:
   - `proxy.ts`
   - `app/overlay/*`, `app/loading/*`, `app/streaming/*`
