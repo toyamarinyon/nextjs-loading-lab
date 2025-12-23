@@ -24,6 +24,8 @@
 - `components/mode.ts` (if referenced in explanation)
 
 ## Draft
+[[ASSET: diagram | Component tree: layout.tsx persists; pages trigger store; overlay renders in layout]]
+
 (Write the chapter prose here.)
 
 

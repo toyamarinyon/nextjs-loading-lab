@@ -22,6 +22,10 @@
 - `proxy.ts`
 
 ## Draft
+[[ASSET: video | Streaming mode, Proxy OFF: shell first → sections stream in]]
+
+[[ASSET: video | Streaming mode, Proxy ON: click/submit → No UI gap → shell → stream]]
+
 (Write the chapter prose here.)
 
 

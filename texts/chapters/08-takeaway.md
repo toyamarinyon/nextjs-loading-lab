@@ -20,6 +20,8 @@
 - `components/overlay.tsx`
 
 ## Draft
+[[ASSET: diagram | Optional: “before start” vs “after start” summary diagram]]
+
 (Write the chapter prose here.)
 
 

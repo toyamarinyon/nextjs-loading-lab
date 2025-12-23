@@ -23,6 +23,10 @@
 - `proxy.ts`
 
 ## Draft
+[[ASSET: video | Loading mode, Proxy OFF: click/submit → loading.tsx appears (if any) → content]]
+
+[[ASSET: video | Loading mode, Proxy ON: click/submit → No UI gap → loading.tsx → content]]
+
 (Write the chapter prose here.)
 
 

@@ -11,6 +11,12 @@ This directory contains the chapter-by-chapter draft files for the blog post def
   - **Assets / Demo notes** (what to capture/show)
   - **Repo references** (paths you can cite)
 - Write the actual prose under **Draft**.
+- If an asset will be added later, leave an explicit placeholder at the exact insertion point:
+  - Use a single line marker: `[[ASSET: <type> | <short description>]]`
+  - Examples:
+    - `[[ASSET: video | Proxy delay ON: click → dead air → destination]]`
+    - `[[ASSET: screenshot | Settings panel: Proxy enabled + 2000ms]]`
+    - `[[ASSET: diagram | Timeline: request → proxy.ts → render → loading/streaming]]`
 
 ## File order
 - `00-hook.md`

@@ -25,6 +25,8 @@
 - `lib/config.ts`
 
 ## Draft
+[[ASSET: diagram | Timeline: request → proxy.ts → routing/rendering → loading.tsx/streaming]]
+
 (Write the chapter prose here.)
 
 

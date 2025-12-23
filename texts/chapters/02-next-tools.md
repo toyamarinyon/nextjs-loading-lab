@@ -20,6 +20,8 @@
 - `app/streaming/detail/page.tsx`
 
 ## Draft
+[[ASSET: diagram | Optional: “before start” vs “after start” boundary for loading.tsx & streaming]]
+
 (Write the chapter prose here.)
 
 

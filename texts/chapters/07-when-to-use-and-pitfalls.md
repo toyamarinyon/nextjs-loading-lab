@@ -23,6 +23,8 @@
 - `components/settings-panel.tsx` (if discussing toggles/testing)
 
 ## Draft
+[[ASSET: box | Optional: decision checklist (“Use overlay when… / Don’t when…”)]]
+
 (Write the chapter prose here.)
 
 

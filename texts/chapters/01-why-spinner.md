@@ -19,6 +19,8 @@
 - None required; keep it product/UX framing.
 
 ## Draft
+[[ASSET: illustration | Optional: spinner (“busy”) vs destination-like feedback (“next screen started”)]]
+
 (Write the chapter prose here.)
 
 

@@ -23,6 +23,10 @@
 - `components/entrance-view.tsx`, `components/detail-view.tsx` (same UI)
 
 ## Draft
+[[ASSET: video | Proxy delay ON: click → dead air → destination]]
+
 (Write the chapter prose here.)
+
+[[ASSET: screenshot | Optional: “3 modes” teaser (Loading / Streaming / Overlay)]]
 
 

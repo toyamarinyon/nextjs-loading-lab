@@ -25,6 +25,10 @@
 - Proxy/config: `proxy.ts`, `app/api/config/route.ts`, `lib/config.ts`
 
 ## Draft
+[[ASSET: screenshot | Settings panel: Proxy enabled + delay ms (e.g., 2000ms)]]
+
+[[ASSET: screenshot | Optional: top page / mode navigation showing the three modes side-by-side]]
+
 (Write the chapter prose here.)
 
 

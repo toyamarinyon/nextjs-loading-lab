@@ -75,4 +75,5 @@
   - `texts/outline.md`
   - `texts/CONTINUITY.md`
   - `texts/chapters/*`
+  - `texts/chapters/CHAPTER_MESSAGES.md`
 

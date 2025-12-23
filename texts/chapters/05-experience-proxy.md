@@ -20,6 +20,8 @@
 - `components/detail-view.tsx`
 
 ## Draft
+[[ASSET: screenshot | Optional: overlay shell vs real detail layout (show they match)]]
+
 (Write the chapter prose here.)
 
 

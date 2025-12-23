@@ -23,6 +23,8 @@
 - `proxy.ts`
 
 ## Draft
+[[ASSET: video | Overlay mode, Proxy ON: click/submit → immediate overlay shell → seamless handoff to real detail]]
+
 (Write the chapter prose here.)
 
 

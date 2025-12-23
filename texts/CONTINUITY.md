@@ -19,6 +19,8 @@
 - Use the term “No UI gap” consistently:
   - The gap occurs **before** Next.js begins rendering the destination response.
   - Therefore route-level `loading.tsx` and streaming can’t show yet.
+- Chapter drafting convention: when an asset will be inserted later, leave a placeholder at the exact point in chapter Draft:
+  - `[[ASSET: <type> | <short description>]]`
 
 ### State:
 - Repository: `/Users/satoshi/repo/toyamarinyon/nextjs-loading-lab`
@@ -30,6 +32,8 @@
   - `texts/chapters/README.md`
   - `texts/chapters/*`
 - Expanded `texts/outline.md` so each chapter includes Purpose/Bridge/Repo anchors.
+- Added saved copy-pastable assignment messages for every chapter:
+  - `texts/chapters/CHAPTER_MESSAGES.md`
 
 ### Now:
 - Start drafting chapter prose in `texts/chapters/*` (write under each chapter’s **Draft** section).
@@ -61,6 +65,7 @@
 - `texts/chapters/06-overlay-placement-and-control.md`
 - `texts/chapters/07-when-to-use-and-pitfalls.md`
 - `texts/chapters/08-takeaway.md`
+- `texts/chapters/CHAPTER_MESSAGES.md`
 - Repo references:
   - `proxy.ts`
   - `app/overlay/*`, `app/loading/*`, `app/streaming/*`
