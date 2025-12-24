@@ -31,9 +31,9 @@ export default async function Page() {
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card
-          title="Overlay (your pattern)"
+          title="Optimistic Transition (your pattern)"
           body="Shows a task-like UI immediately on click, without waiting for navigation."
-          href="/overlay"
+          href="/optimistic-transition"
         />
         <Card
           title="loading.tsx"

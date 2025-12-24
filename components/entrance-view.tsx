@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { DemoMode } from "~/components/mode";
-import { getModeLabel } from "~/components/mode";
+import { getModeLabel, getModeRouteSegment } from "~/components/mode";
 import { useOverlay } from "~/components/overlay";
 import { TaskShell } from "~/components/task-ui";
 
@@ -35,7 +35,7 @@ export function EntranceView({ mode }: { mode: DemoMode }) {
     if (text.trim().length > 0) params.set("text", text);
     params.set("lang", lang);
     const suffix = params.size > 0 ? `?${params.toString()}` : "";
-    return `/${mode}/detail${suffix}`;
+    return `/${getModeRouteSegment(mode)}/detail${suffix}`;
   }, [mode, text, lang]);
 
   const canSubmit = text.trim().length > 0;

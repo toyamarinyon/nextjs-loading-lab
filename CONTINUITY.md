@@ -63,6 +63,8 @@
   - `texts/chapters/07-when-to-use-and-pitfalls.md` (**Draft** section)
 - Created a unified article draft and rebalanced asset placeholders:
   - `texts/draft.md`
+- Renamed the UI label "Overlay" → "Optimistic Transition" (sidebar/Home/mode label/overlay copy; route remains `/overlay`).
+- Reordered sidebar menu so `loading.tsx` and Streaming appear above Optimistic Transition (for narrative flow).
 
 ### Now:
 - Insert/record the assets referenced in `texts/draft.md` (clips/screenshots/diagrams).

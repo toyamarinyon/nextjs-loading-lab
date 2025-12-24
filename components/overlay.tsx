@@ -78,9 +78,9 @@ export function OverlayRoot() {
         <div className="space-y-4">
           <div className="rounded-xl border border-white/10 bg-black/20 p-4">
             <p className="text-sm text-white/70">
-              Fetching Wikipedia live (no artificial delay). This overlay appears
-              immediately on click to provide feedback even if navigation is slow.
-              For a deterministic demo, enable{" "}
+              Fetching Wikipedia live (no artificial delay). This optimistic
+              transition UI appears immediately on click to provide feedback even
+              if navigation is slow. For a deterministic demo, enable{" "}
               <span className="font-semibold text-white">Proxy</span> and add a
               request delay in the left panel.
             </p>

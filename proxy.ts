@@ -60,7 +60,7 @@ export async function proxy(request: NextRequest) {
 export const config = {
 	// Scope Proxy execution to only the detail pages in this lab.
 	matcher: [
-		"/overlay/detail/:path*",
+		"/optimistic-transition/detail/:path*",
 		"/loading/detail/:path*",
 		"/streaming/detail/:path*",
 	],

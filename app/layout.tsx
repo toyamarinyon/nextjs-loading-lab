@@ -57,9 +57,11 @@ export default async function RootLayout({
                   </p>
                   <div className="space-y-1">
                     <SidebarLink href="/">Home</SidebarLink>
-                    <SidebarLink href="/overlay">Overlay</SidebarLink>
                     <SidebarLink href="/loading">loading.tsx</SidebarLink>
                     <SidebarLink href="/streaming">Streaming</SidebarLink>
+                    <SidebarLink href="/optimistic-transition">
+                      Optimistic Transition
+                    </SidebarLink>
                   </div>
                 </nav>
 
